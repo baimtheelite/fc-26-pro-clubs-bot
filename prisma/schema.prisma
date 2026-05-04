@@ -1,0 +1,29 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+// Get a free hosted Postgres database in seconds: `npx create-db`
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+}
+
+
+model Pro { 
+  id    Int    @id @default(autoincrement()) 
+  proName String
+  proId String? @unique
+  discordId  String @unique
+  clubGuildId Int
+  clubGuild ClubGuild @relation(fields: [clubGuildId], references: [id])
+}
+
+model ClubGuild {
+  id    Int    @id @default(autoincrement()) 
+  guildId String
+  clubId String
+  pros Pro[]
+}
